@@ -177,8 +177,10 @@ export default function OrbitHero() {
 
     const measure = () => {
       const width = stage.clientWidth;
-      const top = name.offsetTop + name.offsetHeight + GAP;
-      const bottom = foot.offsetTop - GAP;
+      // In phone landscape the ring stands beside the text, otherwise between the name and the text
+      const beside = stage.offsetLeft > 0;
+      const top = beside ? name.offsetTop : name.offsetTop + name.offsetHeight + GAP;
+      const bottom = beside ? stage.clientHeight - GAP : foot.offsetTop - GAP;
       radius = Math.max(230, Math.min(600, width * 0.39));
       // The front panel stands closer to the viewer, so it looks larger than its own size
       const near = 1500 / (1500 - 0.2 * radius * 0.72);

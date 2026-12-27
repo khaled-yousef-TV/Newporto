@@ -211,6 +211,22 @@ pre.card { font: 15px/1.75 var(--font-geist-mono), monospace; white-space: pre-w
   .orbitControls { right: 16px; gap: 4px; }
   .orbitControls .orbitPause { width: 30px; }
 }
+/* Phone landscape: name and text on the left, ring on the right */
+@media (max-height: 500px) and (orientation: landscape) {
+  .orbit { min-height: 320px; }
+  .orbit .header { padding-top: 12px; padding-bottom: 12px; }
+  .orbit .talk { padding: 9px 20px; }
+  .orbit .orbitName { justify-content: flex-start; margin-top: 0; padding-left: clamp(20px, 4vw, 56px); font-size: min(44px, 6.4vw); }
+  .stage { left: 50%; mask-image: linear-gradient(90deg, transparent, #000 22%); }
+  .orbitFoot { width: 50%; padding-right: 0; padding-bottom: 20px; }
+  .orbit .orbitNow h2 { font-size: 28px; }
+  .orbit .orbitNow p { margin: 6px 0 12px; font-size: 16px; }
+  .orbitNow { min-height: 126px; }
+  .orbitNow a { font-size: 15px; }
+  .orbitControls { position: absolute; right: 0; bottom: 14px; gap: 4px; }
+  .orbitControls button { width: 44px; height: 44px; }
+  .orbitControls .orbitPause { width: 30px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .hero, .tabs, .heroCta, .pill { transition: none; }
   .heroPhone, .wire span, .sticker, .sticker i { animation: none; }
