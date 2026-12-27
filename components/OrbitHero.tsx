@@ -38,7 +38,7 @@ const hummel: Project = {
   sticker: ["#3b2819", "#e9b777"],
 };
 
-// In ring order, front panel first
+// In ring order, front panel first. The last panel sits next to the first, so keep the same app apart there too
 const panels: Panel[] = [
   { project: deepCut, shot: { src: "/apps/deepcut-start.webp", alt: "Deep Cut start screen" } },
   { project: hummel, shot: { src: "/apps/hummel-catalog.webp", alt: "Hummel Vitrine catalogue" } },
@@ -66,6 +66,7 @@ const panels: Panel[] = [
     art: "ananas",
   },
   { project: hummel, shot: { src: "/apps/hummel-statistics.webp", alt: "Hummel Vitrine statistics" } },
+  { project: deepCut, shot: { src: "/apps/deepcut-arabic.webp", alt: "Deep Cut in Arabic" } },
   {
     project: {
       title: "Selenium × DeepEval",
@@ -78,7 +79,6 @@ const panels: Panel[] = [
     fg: "#0e1a28",
     art: "tests",
   },
-  { project: deepCut, shot: { src: "/apps/deepcut-arabic.webp", alt: "Deep Cut in Arabic" } },
 ];
 
 const metrics = ["Accuracy", "Relevancy", "Coherence", "Hallucination", "Faithfulness", "Compliance", "Toxicity"];

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -32,6 +32,11 @@ export const metadata: Metadata = {
     title: 'Khaled Yousef — AI Quality Engineering & LLM Evaluation',
     description: 'Khaled Yousef — QA Lead at TeamViewer and AI MSc student at JKU. LLM evaluation, AI-powered test automation, and auditable AI systems with Selenium, DeepEval, Python, and Java.',
   },
+};
+
+// Keep the project colours as designed: opts out of Safari's Adaptive Dark Mode
+export const viewport: Viewport = {
+  colorScheme: "only light",
 };
 
 export default function RootLayout({
