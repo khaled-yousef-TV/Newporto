@@ -421,3 +421,7 @@ h2 { font-weight: 500; font-size: 58px; }
 .svc-pillars li { display: flex; gap: 10px; align-items: baseline; padding: 11px 0; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.5; }
 .svc-pillars li svg { flex-shrink: 0; position: relative; top: 2px; }
 @media (max-width: 900px) { .svc-pillars { grid-template-columns: 1fr; } }
+
+/* App screenshots on project pages */
+.case-shots { display: flex; justify-content: center; gap: clamp(12px, 3vw, 40px); padding-top: 0; padding-bottom: 90px; }
+.case-shots img { width: 100%; max-width: 280px; min-width: 0; height: auto; border: 7px solid #14263a; border-radius: clamp(18px, 3vw, 42px); }

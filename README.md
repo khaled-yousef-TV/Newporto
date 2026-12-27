@@ -13,11 +13,13 @@ Open http://localhost:3000. Development uses `.next-preview` to keep its cache s
 
 ## Content
 
-- `components/Portfolio.tsx`: homepage, project pipeline, and contact information.
-- `components/QualitySignal.tsx`: neural-network and CI/CD animation.
+- `components/ParticleHero.tsx`: opening screen; text and colours for each project.
+- `lib/particles.ts`: the shapes the hero particles form.
+- `components/Portfolio.tsx`: homepage sections below the hero, and contact information.
+- `components/home.module.css`: homepage styling.
 - `components/BrandMark.tsx`: KY logo.
-- `lib/projects.ts`: project content and repository links.
-- `lib/activity.json`: dated repository activity snapshot.
+- `lib/projects.ts`: project content, repository and App Store links.
+- `public/apps/`: app icons and screenshots.
 - `app/globals.css`: layout and visual styling.
 
 ## Render deployment

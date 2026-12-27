@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 160" fill="none">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F6D47E"/>
+      <stop offset=".5" stop-color="#E9B44C"/>
+      <stop offset="1" stop-color="#A9761E"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1BB394"/>
+      <stop offset=".55" stop-color="#159B83"/>
+      <stop offset="1" stop-color="#063F36"/>
+    </linearGradient>
+    <linearGradient id="leafGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F6D47E"/>
+      <stop offset="1" stop-color="#C98F2C"/>
+    </linearGradient>
+    <clipPath id="body"><ellipse cx="60" cy="108" rx="44" ry="48"/></clipPath>
+  </defs>
+  <!-- crown -->
+  <path d="M60 4c9 14 11 30 0 52C49 34 51 18 60 4Z" fill="url(#leaf)"/>
+  <path d="M30 22c16 4 26 16 28 34-16-3-26-14-28-34Z" fill="url(#leaf)"/>
+  <path d="M90 22c-16 4-26 16-28 34 16-3 26-14 28-34Z" fill="url(#leaf)"/>
+  <path d="M10 44c18-4 32 2 44 14-18 4-32-1-44-14Z" fill="url(#leaf)"/>
+  <path d="M110 44c-18-4-32 2-44 14 18 4 32-1 44-14Z" fill="url(#leaf)"/>
+  <path d="M24 56c12-3 22 0 30 6-11 3-21 1-30-6Z" fill="url(#leafGold)"/>
+  <path d="M96 56c-12-3-22 0-30 6 11 3 21 1 30-6Z" fill="url(#leafGold)"/>
+  <!-- body -->
+  <ellipse cx="60" cy="108" rx="44" ry="48" fill="url(#gold)"/>
+  <g clip-path="url(#body)" stroke="#063F36" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 82l40 40M30 62l64 64M58 60l50 50M2 108l34 34" opacity=".55"/>
+    <path d="M110 82l-40 40M90 62l-64 64M62 60l-50 50M118 108l-34 34" opacity=".55"/>
+    <!-- circuit traces -->
+    <g stroke="#063F36" stroke-width="2.6" opacity=".95">
+      <path d="M36 160v-22l-8-8v-8"/>
+      <path d="M50 160v-30l6-6v-10"/>
+      <path d="M66 160v-24l10-10"/>
+      <path d="M82 160v-18l8-8v-10"/>
+    </g>
+    <g fill="#F7F9F6" stroke="#063F36" stroke-width="2.4">
+      <circle cx="28" cy="119" r="4"/>
+      <circle cx="56" cy="111" r="4"/>
+      <circle cx="79" cy="123" r="4"/>
+      <circle cx="90" cy="121" r="4"/>
+    </g>
+  </g>
+  <ellipse cx="44" cy="88" rx="10" ry="16" fill="#fff" opacity=".18" transform="rotate(25 44 88)"/>
+</svg>

@@ -11,33 +11,62 @@ export interface Project {
   github?: string;
   repo?: string; // owner/name — used for live GitHub stats
   live?: string;
+  appStore?: string;
+  screenshots?: { src: string; alt: string }[];
   featured?: boolean;
   features: string[];
 }
 
 export const projectsData: Project[] = [
   {
-    id: "fpl-ai-suggester",
-    title: "AIFPL · Football Intelligence",
-    category: "AI Decision Support",
-    tagline: "Football decisions you can trace, question, and understand.",
+    id: "deep-cut",
+    title: "Deep Cut",
+    category: "iOS Game",
+    tagline: "Football trivia for two teams. The more obscure your answer, the more it scores.",
     description:
-      "An auditable FPL decision system with reproducible public-data ingestion, calibrated forecasts, constrained squad optimisation, deadline scheduling, and a tool-calling Hermes manager. Recommendations and confirmed teams remain distinct, with immutable records that make each decision traceable.",
-    gradient: "from-green-500/20 via-emerald-500/10 to-transparent",
-    accent: "#00ff88",
-    iconName: "TrendingUp",
-    tech: ["Python", "FastAPI", "React", "Hermes", "Pydantic", "FPL API"],
-    github: "https://github.com/khaled-yousef-TV/AIFPL",
-    repo: "khaled-yousef-TV/AIFPL",
-    live: "https://fplai.nl",
-    featured: true,
+      "Two teams take turns naming answers from ranked football lists, where the deepest answer is worth the most. Play on one phone or in online rooms, in English or Arabic. The game checks spelling itself, and asks an LLM only when it can’t place an answer.",
+    gradient: "from-yellow-500/20 via-amber-500/10 to-transparent",
+    accent: "#ffd23f",
+    iconName: "Workflow",
+    tech: ["JavaScript", "SwiftUI", "Node.js", "WebSocket", "DeepSeek"],
+    appStore: "https://apps.apple.com/at/app/deep-cut-football/id6832723151",
+    screenshots: [
+      { src: "/apps/deepcut-board.webp", alt: "Ranked list round: Premier League all-time top scorers" },
+      { src: "/apps/deepcut-xi.webp", alt: "Mystery XI round: name the club from its line-up" },
+      { src: "/apps/deepcut-arabic.webp", alt: "The same ranked list round in Arabic, laid out right to left" },
+    ],
     features: [
-      "Timestamped public FPL snapshots with validated data and reproducible ingestion",
-      "Calibrated forecasts and squad optimisation under FPL constraints",
-      "Tool-calling Hermes manager with auditable decision artifacts",
-      "Deadline scheduling and public account-state refresh",
-      "Immutable execution confirmations, distinct from AI recommendations",
-      "Scorecards that identify whether they evaluate a recommendation or a confirmed team",
+      "179 categories, from ranked lists and career paths to Mystery XI line-ups",
+      "Online rooms over WebSocket, joined with an invite link and no account",
+      "Spelling-tolerant name matching, with an LLM as the backup judge",
+      "Full Arabic interface, laid out right to left",
+      "Playable offline on one phone: every list ships inside the app",
+      "End-to-end mobile tests that play the game the way a person would",
+    ],
+  },
+  {
+    id: "hummel-vitrine",
+    title: "Hummel Vitrine",
+    category: "iOS App",
+    tagline: "A display cabinet for your pocket.",
+    description:
+      "A catalogue and collection manager for Hummel figurine collectors. It shows what they own, what it’s worth and what’s still missing. Independent collector’s tool, not affiliated with M.I. Hummel or Goebel.",
+    gradient: "from-orange-500/20 via-amber-500/10 to-transparent",
+    accent: "#e9b777",
+    iconName: "BookOpen",
+    tech: ["Next.js", "React", "TypeScript", "Capacitor", "Tailwind CSS"],
+    appStore: "https://apps.apple.com/at/app/hummel-vitrine/id6759535725",
+    screenshots: [
+      { src: "/apps/hummel-catalog.webp", alt: "Catalogue view with owned and wishlist figurines" },
+      { src: "/apps/hummel-statistics.webp", alt: "Statistics view with collection value and most expensive pieces" },
+    ],
+    features: [
+      "1,493 figurines with HUM numbers, sizes and collections",
+      "Purchase price, date and place for every piece, with a wishlist",
+      "Collection statistics: total value, completeness and most expensive pieces",
+      "German and English, including the figurines’ names",
+      "No account and no ads: the collection stays on the phone",
+      "End-to-end tests on iOS and Android",
     ],
   },
   {
