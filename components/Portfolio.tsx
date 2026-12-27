@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Check } from "lucide-react";
-import ParticleHero from "@/components/ParticleHero";
+import OrbitHero from "@/components/OrbitHero";
 import { projectsData } from "@/lib/projects";
 import styles from "./home.module.css";
 
@@ -75,7 +75,7 @@ export default function Portfolio() {
   return (
     <main className={styles.home}>
       <a className="skip-link" href="#work">Skip to work</a>
-      <ParticleHero />
+      <OrbitHero />
 
       <section id="work" className={`${styles.band} ${styles.build}`}>
         <div className={styles.inner}>

@@ -13,8 +13,8 @@ Open http://localhost:3000. Development uses `.next-preview` to keep its cache s
 
 ## Content
 
-- `components/ParticleHero.tsx`: opening screen; text and colours for each project.
-- `lib/particles.ts`: the shapes the hero particles form.
+- `components/OrbitHero.tsx`: opening screen; the 3D ring of projects and their text.
+- `components/ParticleHero.tsx`, `lib/particles.ts`: previous particle opening screen, currently unused.
 - `components/Portfolio.tsx`: homepage sections below the hero, and contact information.
 - `components/home.module.css`: homepage styling.
 - `components/BrandMark.tsx`: KY logo.

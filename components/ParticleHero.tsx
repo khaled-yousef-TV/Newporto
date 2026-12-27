@@ -103,6 +103,14 @@ const chapters: Chapter[] = [
 ];
 
 const REPEL = 90; // px around the pointer that pushes particles away
+const CAMERA = 3.4; // distance from the viewer to the centre of a shape
+
+/** Widest a shape gets to either side of its centre while turning, in units of its radius */
+function reach(shape: Float32Array) {
+  let widest = 0;
+  for (let j = 0; j < shape.length; j += 4) widest = Math.max(widest, Math.hypot(shape[j], shape[j + 2]));
+  return (CAMERA * widest) / Math.sqrt(CAMERA * CAMERA - widest * widest);
+}
 
 export default function ParticleHero() {
   const [at, setAt] = useState(0);
@@ -126,6 +134,7 @@ export default function ParticleHero() {
 
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const shapes = buildShapes();
+    const reaches = shapes.map(reach);
     const points = shapes[0].slice();
     const ease = Float32Array.from({ length: COUNT }, (_, i) => 0.035 + (((i * 7919) % 100) / 100) * 0.07);
     const colours = chapters[0].tones.map((tone) => [...tone]) as [Rgb, Rgb];
@@ -157,13 +166,18 @@ export default function ParticleHero() {
       colours.forEach((colour, tone) => {
         for (let k = 0; k < 3; k++) colour[k] += (tones[tone][k] - colour[k]) * mix;
       });
-      const goal = wide ? (phone ? 0.57 : 0.69) : 0.5;
+      // On wide screens the shape stays right of the copy: .heroCopy padding + p max-width + a gap
+      const clear = Math.min(56, Math.max(20, W * 0.04)) + 460 + 28;
+      const half = reaches[atRef.current];
+      const R = wide
+        ? Math.min(scale * Math.min(H * 0.38, W * 0.27), (W - 20 - clear) / 2 / half)
+        : scale * Math.min(H * 0.19, W * 0.38);
+      const goal = wide ? Math.max(phone ? 0.57 : 0.69, (clear + R * half) / W) : 0.5;
       centre += (goal - centre) * (jump || !wide ? 1 : 0.05);
 
       const turn = flat ? Math.sin(yaw * 0.8) * 0.38 : yaw;
       const tilt = flat ? 0.04 : 0.2;
       const [cy, sy, ct, st] = [Math.cos(turn), Math.sin(turn), Math.cos(tilt), Math.sin(tilt)];
-      const R = scale * (wide ? Math.min(H * 0.38, W * 0.27) : Math.min(H * 0.19, W * 0.38));
       const X = W * centre;
       const Y = H * (wide ? 0.48 : 0.29);
       const size = Math.max(1.8, R / 118);
@@ -181,7 +195,7 @@ export default function ParticleHero() {
         const depth = points[j + 2] * cy - points[j] * sy;
         const y = points[j + 1] * ct - depth * st;
         const z = depth * ct + points[j + 1] * st;
-        const f = 3.4 / (3.4 - z);
+        const f = CAMERA / (CAMERA - z);
         let px = X + x * R * f;
         let py = Y - y * R * f;
         const dx = px - mouse.x;
